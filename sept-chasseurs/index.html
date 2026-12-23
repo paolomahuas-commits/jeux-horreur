@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les Sept Chasseurs</title>
+<meta name="claude:search" content="Jeu d’horreur paranormal en 3D à la première personne, en français, inspiré de la disparition réelle des trois gardiens du phare des îles Flannan en décembre 1900. Un film d’une minute montre d’abord les faits établis, avec photos, journal et citations d’époque, puis une page de sources donne les liens. On explore ensuite l’île de nuit à la lanterne. Se joue au clavier, à la manette ou au doigt, avec de nombreux réglages. Quelques sursauts, pas de sang. Exploration narrative, walking simulator, maison hantée, phare.">
+<meta name="description" content="Jeu d’horreur en 3D, inspiré de la disparition réelle des trois gardiens du phare des îles Flannan, en décembre 1900. Gratuit, dans le navigateur.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=La+Belle+Aurore&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="vue" aria-label="Vue du jeu"></canvas>
+
+<div id="hud" hidden>
+  <div id="point"></div>
+  <button id="action" type="button"></button>
+  <p id="objectif" role="status"></p>
+  <div id="jauge"><i></i></div>
+  <p id="soustitre" aria-live="polite"></p>
+  <div id="tactile"><div id="manche"><i></i></div><button id="menu-t" type="button">Pause</button></div>
+</div>
+
+<div id="film" hidden>
+  <div id="piece"><div class="feuille"></div></div>
+  <span class="etiquette"></span>
+  <p aria-live="polite"></p><q lang="en"></q><cite></cite>
+  <small class="passer"></small>
+</div>
+<div id="carton" aria-live="polite"><div><p></p><em></em></div><small class="passer"></small></div>
+
+<section id="doc" hidden><article><h2></h2><div></div></article><p class="aide"></p></section>
+
+<main id="titre">
+  <div class="bloc">
+    <h1>Les Sept Chasseurs</h1>
+    <p class="sous">Îles Flannan, Écosse, 26 décembre 1900. D’après une disparition réelle.</p>
+    <div id="charge"><i></i><span>Chargement de l’île</span></div>
+    <nav id="choix" hidden>
+      <button id="reprendre" type="button" hidden>Reprendre la nuit</button>
+      <button id="commencer" type="button">Débarquer sur l’île</button>
+      <button id="revoir" type="button">Les faits réels, en une minute</button>
+      <button id="voir-preuves" type="button">Les preuves et les sources</button>
+      <button id="ouvrir-reglages" type="button">Réglages</button>
+    </nav>
+    <p class="note">Clavier, manette ou écran tactile. Casque conseillé, lumière éteinte. Sursauts, orage et flashs lumineux, à adoucir dans les réglages. Pas de sang.</p>
+  </div>
+</main>
+
+<section id="pause" hidden>
+  <div class="bloc">
+    <h2>Pause</h2>
+    <p id="rappel"></p>
+    <nav>
+      <button id="continuer" type="button">Continuer</button>
+      <button id="regler" type="button">Réglages</button>
+      <button id="quitter" type="button">Revenir à l’écran titre</button>
+    </nav>
+    <dl id="commandes"></dl>
+  </div>
+</section>
+
+<section id="reglages" hidden aria-labelledby="t-reglages">
+  <h2 id="t-reglages">Réglages</h2>
+  <div id="onglets" role="tablist" aria-label="Groupes de réglages"></div>
+  <div id="panneaux"></div>
+  <footer>
+    <button id="fermer-reglages" type="button">Retour</button>
+    <button id="defaut" type="button">Remettre cet onglet comme au début</button>
+    <p id="aide-menu"></p>
+  </footer>
+</section>
+
+<section id="fin" hidden>
+  <div class="large">
+    <h2>Ce qui est vrai</h2>
+    <div class="deux">
+      <div>
+        <p>James Ducat, Thomas Marshall et Donald McArthur ont réellement disparu du phare des îles Flannan, sans doute l’après-midi du 15 décembre 1900. Leurs corps n’ont jamais été retrouvés.</p>
+        <p>Joseph Moore a débarqué du Hesperus le 26 décembre et trouvé le phare vide. L’horloge était arrêtée, les lits vides, la lampe propre et garnie. McArthur avait laissé son manteau.</p>
+        <p>Les derniers relevés, sur une ardoise, datent du 15 décembre à 9 heures. La nuit suivante, un vapeur est passé devant un phare éteint.</p>
+        <p>Au débarcadère ouest, la mer avait emporté une caisse rangée à plus de 30 mètres de haut, tordu les rambardes et déplacé un bloc d’une tonne.</p>
+        <p>Le surnom des Sept Chasseurs, l’aiguillage « Clapham Junction », la petite chapelle et les rites des anciens visiteurs, tête nue et dans le sens du soleil, sont attestés.</p>
+      </div>
+      <div>
+        <h3>Ce qui est inventé</h3>
+        <p>La créature, le huitième îlot, les voix, les lettres, les carnets, la manivelle cachée et la nuit que Moore passe seul. En réalité, trois hommes du Hesperus sont restés avec lui pour veiller la lampe.</p>
+        <p>La chaise renversée et le repas abandonné viennent d’un poème de Wilfrid Gibson, publié en 1912, pas de l’enquête.</p>
+        <h3>L’explication officielle</h3>
+        <p>Le surintendant Robert Muirhead a écrit, le 8 janvier 1901, que le plus probable était une vague énorme au débarcadère ouest. C’est encore l’explication la plus souvent retenue, mais personne n’a pu la prouver.</p>
+        <p>Ce jeu est une fiction. Il est dédié à leur mémoire.</p>
+      </div>
+    </div>
+    <button id="fin-preuves" type="button">Voir les preuves et les sources</button>
+    <button id="rejouer" type="button">Revenir à l’écran titre</button>
+  </div>
+</section>
+
+<section id="preuves" hidden aria-labelledby="t-preuves">
+  <header><h2 id="t-preuves">Les preuves</h2><button id="fermer-preuves" type="button">Retour</button></header>
+  <div class="large">
+    <div class="deux bilan">
+      <p><strong>Prouvé.</strong> Trois gardiens ont disparu du phare des îles Flannan en décembre 1900. Le phare était vide, la lampe éteinte depuis le 15, et le débarcadère ouest ravagé par la mer.</p>
+      <p><strong>Pas prouvé.</strong> La façon dont ils sont morts. L’enquête a retenu une vague comme explication la plus probable. Personne n’a rien vu, et les corps n’ont jamais été retrouvés.</p>
+    </div>
+
+    <article>
+      <h3>Le télégramme, 26 décembre 1900</h3>
+      <blockquote>« Un terrible accident est arrivé aux Flannan. Les trois gardiens, Ducat, Marshall et le remplaçant, ont disparu de l’île. »</blockquote>
+      <p lang="en">A dreadful accident has happened at Flannans. The three Keepers, Ducat, Marshall and the occasional have disappeared from the island.</p>
+      <p>Envoyé par le capitaine du Hesperus le jour même. Il y écrit aussi que les horloges étaient arrêtées : <span lang="en">“The clocks were stopped”</span>.</p>
+      <a href="https://www.nlb.org.uk/history/flannan-isles/" target="_blank" rel="noopener">Texte complet, Northern Lighthouse Board (nlb.org.uk)</a>
+    </article>
+    <article>
+      <h3>La lettre de Joseph Moore, 28 décembre 1900</h3>
+      <blockquote>« J’ai regardé la cheminée et vu que le feu n’avait pas été allumé depuis plusieurs jours. »</blockquote>
+      <p lang="en">I looked at the fireplace and saw that the fire was not lighted for some days.</p>
+      <p>C’est lui qui est entré le premier dans le phare. Vous jouez son rôle. Il raconte aussi les lits vides et le manteau de McArthur, resté sur place.</p>
+      <a href="https://www.nlb.org.uk/history/flannan-isles/" target="_blank" rel="noopener">Texte complet, Northern Lighthouse Board (nlb.org.uk)</a>
+    </article>
+    <article>
+      <h3>Le rapport d’enquête, 8 janvier 1901</h3>
+      <blockquote>« Un gros bloc de pierre, pesant plus d’une tonne, avait été délogé. »</blockquote>
+      <p lang="en">A large block of stone, weighing upwards of 20 cwt, had been dislodged.</p>
+      <p>Signé Robert Muirhead, surintendant des phares. L’original est conservé aux Archives nationales d’Écosse, cote NLC3/1/1.</p>
+      <a href="https://nrscotland.gov.uk/learning-and-events/for-the-safety-of-all-scotlands-lighthouses/the-flannan-islands-lighthouse-a-disappearance/" target="_blank" rel="noopener">Extraits, Archives nationales d’Écosse (nrscotland.gov.uk)</a>
+    </article>
+    <article>
+      <h3>Le registre des gardiens</h3>
+      <blockquote>« Disparu le 15 décembre 1900 ou vers cette date. »</blockquote>
+      <p lang="en">Disappeared on or about 15 December 1900.</p>
+      <p>Écrit à l’encre rouge sur les fiches de Ducat et de Marshall. Le registre des décès indique, pour les trois hommes : noyade probable. La page montre les fiches et une photo présentée comme celle des trois gardiens, vers 1900.</p>
+      <a href="https://blog.nrscotland.gov.uk/2023/12/12/flannan-isles-lighthouse-keepers-the-disappearance/" target="_blank" rel="noopener">Voir les fiches et la photo (blog.nrscotland.gov.uk)</a>
+    </article>
+    <article class="image">
+      <figure class="coupure"><img src="preuves/journal-1900.png" alt="Coupure de journal en anglais titrée Disastrous gale, Lighthouse keepers drowned" loading="lazy"></figure>
+      <div>
+        <h3>Le journal, 29 décembre 1900</h3>
+        <blockquote>« Trois gardiens de phare des îles Flannan, petit groupe à l’ouest de Lewis, ont été emportés. »</blockquote>
+        <p>Hawke’s Bay Herald, Nouvelle-Zélande, page 3, d’après une dépêche de Londres du 27 décembre.</p>
+        <a href="https://paperspast.natlib.govt.nz/newspapers/HBH19001229.2.17" target="_blank" rel="noopener">Voir l’article, Bibliothèque nationale de Nouvelle-Zélande (paperspast.natlib.govt.nz)</a>
+      </div>
+    </article>
+    <article class="image">
+      <figure><img src="preuves/carte-1903.jpg" alt="Carte marine ancienne des îles Flannan" loading="lazy"></figure>
+      <div>
+        <h3>La carte marine, 1903</h3>
+        <p>Carte 3331 de l’Amirauté britannique. Le phare est sur Eilean More, à droite. Cet exemplaire a reçu des corrections jusqu’en 1959. Domaine public.</p>
+        <a href="https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_3331_Flannan_Isles,_Published_1903.jpg" target="_blank" rel="noopener">Voir la carte en grand (commons.wikimedia.org)</a>
+      </div>
+    </article>
+    <article class="image">
+      <figure><img src="preuves/phare-2012.jpg" alt="Le phare blanc des îles Flannan sur une colline d’herbe" loading="lazy"><img src="preuves/ile-2012.jpg" alt="L’île d’Eilean Mòr vue de la mer, le phare au sommet" loading="lazy"></figure>
+      <div>
+        <h3>Le phare et l’île aujourd’hui</h3>
+        <p>Photos de Chris Downer, août 2012, sous licence <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>.</p>
+        <a href="https://commons.wikimedia.org/wiki/File:Flannan_Isles,_the_lighthouse_-_geograph.org.uk_-_3201947.jpg" target="_blank" rel="noopener">Le phare (commons.wikimedia.org)</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Flannan_Isles_approaching_Eilean_M%C3%B2r_-_geograph.org.uk_-_3201924.jpg" target="_blank" rel="noopener">L’île (commons.wikimedia.org)</a>
+      </div>
+    </article>
+    <article>
+      <h3>Wikipédia</h3>
+      <blockquote>« C’est aussi le lieu d’une disparition mystérieuse, celle des trois gardiens du phare en 1900. »</blockquote>
+      <p>La page en anglais est bien plus complète : elle détaille l’enquête et les légendes ajoutées après.</p>
+      <a href="https://fr.wikipedia.org/wiki/Phare_des_%C3%AEles_Flannan" target="_blank" rel="noopener">Phare des îles Flannan (fr.wikipedia.org)</a>
+      <a href="https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse" target="_blank" rel="noopener">Flannan Isles Lighthouse (en.wikipedia.org)</a>
+    </article>
+    <p class="note">Les phrases anglaises sont recopiées mot pour mot, parfois raccourcies. Les traductions en français sont faites pour ce jeu.</p>
+  </div>
+</section>
+
+<p id="avis" role="status"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="js/textes.js"></script>
+<script src="js/son.js"></script>
+<script src="js/monde.js"></script>
+<script src="js/manette.js"></script>
+<script src="js/reglages.js"></script>
+<script src="js/jeu.js"></script>
+</body>
+</html>

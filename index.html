@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Deux jeux d’horreur tirés de faits réels</title>
+<meta name="description" content="Les Sept Chasseurs et Les Neuf de Kisilova : deux jeux d’horreur en 3D, gratuits, à jouer dans le navigateur.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&amp;family=Spectral:wght@400;600&amp;display=swap">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #080c0e; color: #e4dece; font: 400 1.1rem/1.5 Spectral, Georgia, serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 1.25rem; }
+  h1, h2 { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); color: #efe8d8; }
+  .intro { max-width: 38rem; margin: .8rem 0 2.5rem; color: #b9b5a8; }
+  .jeux { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2.5rem 2rem; }
+  .jeu { color: inherit; text-decoration: none; display: block; }
+  .jeu img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid #263036; }
+  .jeu:hover img { border-color: #d9a94f; }
+  .jeu:focus-visible { outline: 3px solid #d9a94f; outline-offset: 6px; }
+  h2 { font-size: 1.9rem; color: #d9a94f; margin: 1rem 0 .3rem; }
+  .jeu p { margin: 0 0 1rem; }
+  .jouer { display: inline-block; background: #d9a94f; color: #14100a; font-weight: 600; padding: .6rem 1.6rem; }
+  .note { margin-top: 3rem; color: #b9b5a8; font-size: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Deux jeux d’horreur tirés de faits réels</h1>
+  <p class="intro">Gratuits, sans installation. Ils se jouent au clavier, à la manette ou au doigt.</p>
+  <div class="jeux">
+    <a class="jeu" href="sept-chasseurs/">
+      <img src="sept-chasseurs/couverture.jpg" width="720" height="960" alt="Un noyé en chapeau, sans visage, vous fait face dans un couloir.">
+      <h2>Les Sept Chasseurs</h2>
+      <p>Décembre 1900. Trois gardiens disparaissent d’un phare d’Écosse. Vous venez les remplacer.</p>
+      <span class="jouer">Jouer</span>
+    </a>
+    <a class="jeu" href="neuf-de-kisilova/">
+      <img src="neuf-de-kisilova/couverture.jpg" width="720" height="960" alt="Un mort au visage pâle regarde par la fenêtre, la nuit.">
+      <h2>Les Neuf de Kisilova</h2>
+      <p>1725, un village de Serbie. Neuf morts en huit jours. Quatre nuits à survivre.</p>
+      <span class="jouer">Jouer</span>
+    </a>
+  </div>
+  <p class="note">Casque conseillé. Ces jeux contiennent des sursauts, réglables dans les options. Le premier chargement peut prendre un moment.</p>
+</main>
+</body>
+</html>

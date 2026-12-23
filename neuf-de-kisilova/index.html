@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les Neuf de Kisilova</title>
+<meta name="claude:search" content="Jeu d’horreur en 3D à la première personne, en français, inspiré d’un fait réel de 1725 : l’affaire du vampire Peter Plogojowitz, dans un village de Serbie. Un film d’une minute montre d’abord les documents d’époque, puis une page de sources donne les liens. Quatre nuits à survivre, un mort qui marche, se cacher, écouter, choisir. Quatre fins. Clavier, manette ou écran tactile, nombreux réglages. Survie, infiltration, folklore, enquête historique.">
+<meta name="description" content="Jeu d’horreur en 3D, inspiré d’un vrai rapport de 1725 sur un vampire de Serbie. Quatre nuits à survivre. Gratuit, dans le navigateur.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=La+Belle+Aurore&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="vue" aria-label="Vue du jeu"></canvas>
+
+<div id="hud" hidden>
+  <div id="point"></div>
+  <button id="action" type="button"></button>
+  <p id="objectif" role="status"></p>
+  <p id="conseil" role="status"></p>
+  <p id="objets"></p>
+  <div id="jauge"><i></i></div>
+  <div id="choixd" role="group" aria-label="Votre réponse" hidden></div>
+  <p id="soustitre" aria-live="polite"></p>
+  <div id="tactile"><div id="manche"><i></i></div><button id="menu-t" type="button">Pause</button>
+    <div id="boutons-t"><button id="t-acc" type="button">Se baisser</button><button id="t-lan" type="button">Lanterne</button><button id="t-mil" type="button">Mil</button><button id="t-souffle" type="button">Souffle, tenir</button></div></div>
+</div>
+
+<div id="film" hidden>
+  <div id="piece"><div class="feuille"></div></div>
+  <span class="etiquette"></span>
+  <p aria-live="polite"></p><q lang="de"></q><cite></cite>
+  <small class="passer"></small>
+</div>
+<div id="carton" aria-live="polite"><div><p></p><em></em></div><small class="passer"></small></div>
+
+<section id="doc" hidden><article><h2></h2><div></div></article><p class="aide"></p></section>
+
+<main id="titre">
+  <div class="bloc">
+    <h1>Les Neuf de Kisilova</h1>
+    <p class="sous">Un village de Serbie, 1725. D’après un vrai rapport officiel, celui qui a fait connaître le mot « vampire ».</p>
+    <div id="charge"><i></i><span>Chargement du village</span></div>
+    <nav id="choix" hidden>
+      <button id="reprendre" type="button" hidden>Reprendre la partie</button>
+      <button id="commencer" type="button">Entrer dans le village</button>
+      <button id="nuits" type="button" hidden>Rejouer la fin, pour en voir une autre</button>
+      <button id="revoir" type="button">Les faits réels, en une minute</button>
+      <button id="voir-preuves" type="button">Les preuves et les sources</button>
+      <button id="ouvrir-reglages" type="button">Réglages</button>
+    </nav>
+    <p id="fins-vues" class="note" hidden></p>
+    <p class="note">Environ 45 minutes, partie enregistrée toute seule. Clavier, manette ou écran tactile. Casque conseillé. Sursauts, poursuites et un peu de sang, à adoucir dans les réglages.</p>
+  </div>
+</main>
+
+<section id="pause" hidden>
+  <div class="bloc">
+    <h2>Pause</h2>
+    <p id="rappel"></p>
+    <nav>
+      <button id="continuer" type="button">Continuer</button>
+      <button id="regler" type="button">Réglages</button>
+      <button id="quitter" type="button">Revenir à l’écran titre</button>
+    </nav>
+    <dl id="commandes"></dl>
+  </div>
+</section>
+
+<section id="reglages" hidden aria-labelledby="t-reglages">
+  <h2 id="t-reglages">Réglages</h2>
+  <div id="onglets" role="tablist" aria-label="Groupes de réglages"></div>
+  <div id="panneaux"></div>
+  <footer>
+    <button id="fermer-reglages" type="button">Retour</button>
+    <button id="defaut" type="button">Remettre cet onglet comme au début</button>
+    <p id="aide-menu"></p>
+  </footer>
+</section>
+
+<section id="fin" hidden>
+  <div class="large">
+    <h2 id="fin-num"></h2>
+    <p id="fin-morts"></p>
+    <table>
+      <caption>Votre rapport, à côté du vrai</caption>
+      <thead><tr><td></td><th scope="col">Vous avez écrit</th><th scope="col">Le vrai rapport, 1725</th></tr></thead>
+      <tbody id="compare"></tbody>
+    </table>
+    <div class="deux">
+      <div>
+        <h3>Ce qui est vrai</h3>
+        <p>Peter Plogojowitz, un paysan, est mort à Kisilova. Dix semaines plus tard, le rapport compte neuf morts en huit jours. Tous malades un seul jour, tous disant que Peter était venu la nuit les étrangler.</p>
+        <p>Sa veuve a raconté qu’il était revenu demander ses souliers. Puis elle a quitté le village.</p>
+        <p>Les villageois ont menacé de partir. L’administrateur est venu avec le pope de Gradiška. Il décrit un corps entier, sans odeur, une peau neuve, et du sang frais dans la bouche.</p>
+        <p>Ils ont percé le cœur avec un pieu, puis brûlé le corps. Le journal de Vienne a tout imprimé le 21 juillet 1725.</p>
+        <p>Sept ans plus tard, une autre affaire, à Medveđa, a donné un second rapport officiel, signé par un chirurgien militaire. Le mot « vampire » a fait le tour de l’Europe.</p>
+      </div>
+      <div>
+        <h3>Ce qui est inventé</h3>
+        <p>Les habitants du jeu, à part Peter et sa veuve. Le prénom Stana, la liste du partage, la lanterne, les trois coups, le siège de l’église, la cloche et l’ordre des morts.</p>
+        <p>Le pieu d’aubépine et les graines à compter viennent bien de croyances des Balkans et d’Europe de l’Est.</p>
+        <h3>L’explication la plus probable</h3>
+        <p>Une maladie, puis la peur. Un corps enterré peut rester entier longtemps. La peau du dessus se détache et en montre une autre. Un liquide sombre remonte dans la bouche. En 1725, personne au village ne le savait.</p>
+        <p>Ce jeu est une fiction. Les neuf morts, eux, ont existé. Le rapport ne donne pas leurs noms.</p>
+      </div>
+    </div>
+    <button id="fin-preuves" type="button">Voir les preuves et les sources</button>
+    <button id="rejouer" type="button">Revenir à l’écran titre</button>
+  </div>
+</section>
+
+<section id="preuves" hidden aria-labelledby="t-preuves">
+  <header><h2 id="t-preuves">Les preuves</h2><button id="fermer-preuves" type="button">Retour</button></header>
+  <div class="large">
+    <div class="deux bilan">
+      <p><strong>Prouvé.</strong> Un rapport officiel existe. Il a été imprimé à Vienne le 21 juillet 1725. Il parle de neuf morts en huit jours, d’un corps déterré, percé d’un pieu et brûlé, et il emploie le mot « Vampyri ».</p>
+      <p><strong>Pas prouvé.</strong> Qu’un mort ait marché. La cause des neuf décès n’a jamais été établie. Même le nom de l’administrateur reste discuté : le journal ne le donne pas.</p>
+    </div>
+
+    <article class="image">
+      <figure class="coupure"><img src="preuves/journal-1.jpg" alt="Début de l’article en allemand : Copia eines Schreibens aus dem Gradisker District in Ungarn" loading="lazy"></figure>
+      <div>
+        <h3>Le journal de Vienne, 21 juillet 1725</h3>
+        <blockquote>« Venu à eux dans leur sommeil, couché sur eux, et les a étranglés. »</blockquote>
+        <p lang="de">zu ihnen im Schlaf gekommen / sich auf sie gelegt / und gewürget</p>
+        <p>Wienerisches Diarium, page 11. C’est le début de la lettre envoyée par l’administrateur du district de Gradiška. Le village y est imprimé « Kisolova », et le mort « Peter Plogojoviz ».</p>
+        <a href="https://commons.wikimedia.org/wiki/File:Wienerisches_Diarium_-_21._Juli_1725_-_Seite_11.png" target="_blank" rel="noopener">Voir la page 11 en entier (commons.wikimedia.org)</a>
+        <a href="https://de.wikisource.org/wiki/Copia_eines_Schreibens_aus_dem_Gradisker_District" target="_blank" rel="noopener">Lire tout le texte, en allemand (de.wikisource.org)</a>
+      </div>
+    </article>
+    <article class="image">
+      <figure class="coupure"><img src="preuves/journal-2.jpg" alt="Extrait en allemand où l’on lit le mot Vampyri, souligné" loading="lazy"></figure>
+      <div>
+        <h3>Le mot, imprimé</h3>
+        <blockquote>« Ceux qu’ils appellent Vampyri. »</blockquote>
+        <p lang="de">so sie Vampyri nennen</p>
+        <p>Même page. Juste avant, on lit que la veuve a vu revenir son mari, et qu’il lui a demandé ses « Oppanki », ses souliers.</p>
+        <a href="https://de.wikisource.org/wiki/Copia_eines_Schreibens_aus_dem_Gradisker_District" target="_blank" rel="noopener">Lire tout le texte, en allemand (de.wikisource.org)</a>
+      </div>
+    </article>
+    <article class="image">
+      <figure class="coupure"><img src="preuves/journal-3.jpg" alt="Extrait en allemand décrivant le sang dans la bouche, le pieu et les cendres" loading="lazy"></figure>
+      <div>
+        <h3>Le sang, le pieu, les cendres</h3>
+        <blockquote>« Dans sa bouche, j’ai vu avec étonnement un peu de sang frais. »</blockquote>
+        <p lang="de">in seinem Mund hab nicht ohne Erstaunung einiges frisches Blut erblicket</p>
+        <p>Page 12 du même journal. L’auteur dit l’avoir vu lui-même, avec le pope. Il raconte ensuite le pieu, puis le corps brûlé « zu Aschen », en cendres.</p>
+        <a href="https://commons.wikimedia.org/wiki/File:Wienerisches_Diarium_-_21._Juli_1725_-_Seite_12.png" target="_blank" rel="noopener">Voir la page 12 en entier (commons.wikimedia.org)</a>
+      </div>
+    </article>
+    <article class="image">
+      <figure><img src="preuves/carte-1717.jpg" alt="Carte ancienne du Danube, avec Semendria, Passarovitz, Ram et Gradisca" loading="lazy"></figure>
+      <div>
+        <h3>La carte de la région</h3>
+        <p>Carte de Johann Baptist Homann, Nuremberg, sur la guerre de 1716 et 1717. « Gradisca » se lit au milieu, sous le Danube, à droite de Ram. Le village lui-même est trop petit pour y figurer. Domaine public.</p>
+        <a href="https://commons.wikimedia.org/wiki/File:Serbien_BV004310185.jpg" target="_blank" rel="noopener">Voir la carte en grand (commons.wikimedia.org)</a>
+      </div>
+    </article>
+    <article class="image">
+      <figure><img src="preuves/panneau.jpg" alt="Panneau jaune d’entrée de village écrit Кисиљево" loading="lazy"><img src="preuves/village.jpg" alt="La place de Kisiljevo aujourd’hui, grands arbres et maison blanche" loading="lazy"></figure>
+      <div>
+        <h3>Le village aujourd’hui</h3>
+        <p>Kisiljevo, en Serbie, au bord du Danube. C’est sans doute le « Kisolova » du journal, mais le lien n’est pas certain à cent pour cent.</p>
+        <p>Photos de Ванилица, sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, réduites pour cette page.</p>
+        <a href="https://commons.wikimedia.org/wiki/File:Wiki.%C4%90erdap_II_Kisiljevo_031.jpg" target="_blank" rel="noopener">Le panneau (commons.wikimedia.org)</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Wiki.%C4%90erdap_II_Kisiljevo_043.jpg" target="_blank" rel="noopener">La place (commons.wikimedia.org)</a>
+      </div>
+    </article>
+    <article class="image etroite">
+      <figure class="coupure"><img src="preuves/livre-1734.jpg" alt="Gravure d’un livre ancien montrant un cimetière" loading="lazy"></figure>
+      <div>
+        <h3>Le livre d’un pasteur, 1734</h3>
+        <p>Michael Ranft, pasteur allemand, a consacré un livre aux morts qui mâchent dans leur tombe et aux « vampires » de cette région. Il cherche des causes naturelles. Domaine public.</p>
+        <a href="https://de.wikisource.org/wiki/Tractat_von_dem_Kauen_und_Schmatzen_der_Todten_in_Gr%C3%A4bern" target="_blank" rel="noopener">Lire le livre, en allemand (de.wikisource.org)</a>
+        <a href="https://en.wikipedia.org/wiki/Michael_Ranft" target="_blank" rel="noopener">Qui était Michael Ranft, en anglais (en.wikipedia.org)</a>
+      </div>
+    </article>
+    <article>
+      <h3>Wikipédia</h3>
+      <blockquote>« L’un des plus anciens, des plus retentissants et des mieux documentés. »</blockquote>
+      <p lang="en">one of the earliest, most sensational, and best-documented cases of vampire hysteria</p>
+      <p>La page raconte toute l’affaire et explique les signes par la décomposition normale d’un corps.</p>
+      <a href="https://en.wikipedia.org/wiki/Petar_Blagojevi%C4%87" target="_blank" rel="noopener">Petar Blagojević, en anglais (en.wikipedia.org)</a>
+      <a href="https://en.wikipedia.org/wiki/Arnold_Paole" target="_blank" rel="noopener">L’affaire suivante, à Medveđa, en anglais (en.wikipedia.org)</a>
+    </article>
+    <article>
+      <h3>Ce qu’en disent les historiens</h3>
+      <p>Trois lectures sérieuses : un magazine américain sur la première panique de ce genre, un magazine autrichien paru pour les trois cents ans, et le blog d’un chercheur qui étudie les documents un par un.</p>
+      <a href="https://www.smithsonianmag.com/history/decomposing-bodies-1720s-gave-birth-first-vampire-panic-180976097/" target="_blank" rel="noopener">Smithsonian Magazine, en anglais (smithsonianmag.com)</a>
+      <a href="https://www.profil.at/wissenschaft/vor-300-jahren-als-in-oesterreich-der-vampir-mythos-entstand/403109443" target="_blank" rel="noopener">Profil, en allemand (profil.at)</a>
+      <a href="https://magiaposthuma.blogspot.com/search/label/1725" target="_blank" rel="noopener">Magia Posthuma, en anglais (magiaposthuma.blogspot.com)</a>
+    </article>
+    <p class="note">Les phrases allemandes sont recopiées du journal, parfois raccourcies. Les traductions en français sont faites pour ce jeu.</p>
+  </div>
+</section>
+
+<p id="avis" role="status"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="js/textes.js"></script>
+<script src="js/son.js"></script>
+<script src="js/monde.js"></script>
+<script src="js/gens.js"></script>
+<script src="js/manette.js"></script>
+<script src="js/reglages.js"></script>
+<script src="js/jeu.js"></script>
+<script src="js/mort.js"></script>
+<script src="js/histoire.js"></script>
+<script>
+{ const h = window.claude?.hot; h?.ready ? h.ready(JEU.demarrer) : JEU.demarrer(h?.data); }
+</script>
+</body>
+</html>
