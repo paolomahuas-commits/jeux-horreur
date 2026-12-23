@@ -1,0 +1,22 @@
+name: Deballer2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deballer2.yml']
+permissions:
+  contents: write
+jobs:
+  deballer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat paquet-*.bin > /tmp/jeux.zip
+          echo "35f0b3edd52c68639f0b83f1e509fb8f3ac1cd32135eef9dac737d5aefdf29f8  /tmp/jeux.zip" | sha256sum -c
+          unzip -q -o /tmp/jeux.zip -d .
+          rm paquet-*.bin
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ajout des deux jeux"
+          git push
