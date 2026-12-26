@@ -1,0 +1,21 @@
+name: deballer
+on:
+  push:
+    paths: [.github/workflows/deballer.yml]
+permissions:
+  contents: write
+jobs:
+  deballer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat paquet-*.bin > /tmp/jeu.zip
+          echo "8092002f7a3680582ebcf634daa75205be1227b21934a37009e1824b05c44445  /tmp/jeu.zip" | sha256sum -c
+          unzip -o -q /tmp/jeu.zip
+          git rm -q paquet-*.bin
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Ajout du jeu Le Quatorzieme"
+          git push
