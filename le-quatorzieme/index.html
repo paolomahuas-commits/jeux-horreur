@@ -2,166 +2,101 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Le Quatorzième</title>
-<meta name="description" content="Jeu d’horreur en 3D à la première personne, en français, inspiré de la catastrophe de Courrières, 1906. Treize mineurs dans le noir, et un quatrième coup de trop. Personnages doublés, six chapitres, cinq fins.">
+<title>Le Quatorzième, un jeu d’horreur au fond de la mine</title>
+<meta name="description" content="Mars 1906, une mine du Nord. Treize survivants se comptent dans le noir, et une quatorzième voix répond. Jeu d’horreur en 3D, gratuit, en français, à jouer dans le navigateur.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=La+Belle+Aurore&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#070b0d">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="accueil/accueil.css">
 </head>
 <body>
-<canvas id="vue" aria-label="Vue du jeu"></canvas>
+<a class="saut" href="#compte">Aller au contenu</a>
 
-<div id="hud" hidden>
-  <div id="point"></div>
-  <button id="action" type="button"></button>
-  <p id="objectif" role="status"></p>
-  <p id="conseil" role="status"></p>
-  <p id="objets"></p>
-  <div id="jauge"><i></i></div>
-  <div id="choixd" role="group" aria-label="Votre réponse" hidden></div>
-  <p id="soustitre" aria-live="polite"></p>
-  <div id="tactile"><div id="manche"><i></i></div><button id="menu-t" type="button">Pause</button>
-    <div id="boutons-t"><button id="t-acc" type="button">Se baisser</button><button id="t-lan" type="button">Lampe</button><button id="t-pierre" type="button">Pierre</button><button id="t-souffle" type="button">Souffle, tenir</button></div></div>
-</div>
-
-<div id="film" hidden>
-  <div id="piece"><div class="feuille"></div></div>
-  <span class="etiquette"></span>
-  <p aria-live="polite"></p><q></q><cite></cite>
-  <small class="passer"></small>
-</div>
-<div id="carton" aria-live="polite"><div><p></p><em></em></div><small class="passer"></small></div>
-
-<section id="doc" hidden><article><h2></h2><div></div></article><p class="aide"></p></section>
-
-<main id="titre">
-  <div class="bloc">
-    <h1>Le Quatorzième</h1>
-    <p class="sous">Une mine du Nord de la France, mars 1906. Une histoire inventée, dans une catastrophe qui a eu lieu.</p>
-    <div id="charge"><i></i><span>Descente au fond</span></div>
-    <nav id="choix" hidden>
-      <button id="reprendre" type="button" hidden>Reprendre la partie</button>
-      <button id="commencer" type="button">Descendre</button>
-      <button id="nuits" type="button" hidden>Rejouer la fin</button>
-      <button id="revoir" type="button">Les faits réels, en une minute</button>
-      <button id="voir-preuves" type="button">Les preuves et les sources</button>
-      <button id="ouvrir-reglages" type="button">Réglages</button>
-    </nav>
-    <p id="fins-vues" class="note" hidden></p>
-    <p class="note">Environ 45 minutes, partie enregistrée toute seule. Clavier, manette ou écran tactile. Casque conseillé : les personnages parlent, et il faut écouter. Obscurité, sursauts et poursuites, à adoucir dans les réglages.</p>
+<header id="entree">
+  <div class="scene">
+    <img class="fixe" src="accueil/img/approche00.jpg" width="1440" height="810" alt="Une galerie de mine étayée de bois. Au fond, une silhouette en long manteau se tient debout, sans lampe." fetchpriority="high">
+    <canvas aria-hidden="true"></canvas>
+    <a class="retour" href="../">Les trois jeux</a>
+    <div class="titre">
+      <h1>Le Quatorzième</h1>
+      <p class="accroche">Mars 1906, une mine du Nord. Treize survivants dans le noir. L’un de vous est de trop.</p>
+      <p class="actions"><a class="jouer" href="jouer.html">Jouer maintenant</a></p>
+      <p class="petit">Gratuit, dans le navigateur, sans rien installer.</p>
+    </div>
+    <blockquote>
+      <p>« Il s’arrête quand on s’arrête. »</p>
+      <footer>Désiré, à propos de celui qui marche sans lampe</footer>
+    </blockquote>
   </div>
+</header>
+
+<main>
+  <section id="compte" aria-labelledby="t-compte">
+    <div class="portrait">
+      <img id="visage" src="accueil/img/v01.jpg" width="600" height="800" alt="">
+    </div>
+    <div class="liste">
+      <h2 id="t-compte">Ils sont treize</h2>
+      <p>Chaque soir, on éteint les lampes pour garder l’huile, et chacun dit son numéro. Écoutez-les. Avec un casque, si vous en avez un.</p>
+      <button id="ecouter" class="jouer" type="button">Écouter le compte</button>
+      <ol id="voix"></ol>
+      <p id="apres" role="status"></p>
+    </div>
+  </section>
+
+  <section id="regles" aria-labelledby="t-regles">
+    <h2 id="t-regles">Trois choses à savoir avant de descendre</h2>
+    <article class="large">
+      <img src="accueil/img/gaz.jpg" width="1440" height="810" loading="lazy" alt="La même galerie, baignée de bleu : la flamme de la lampe a changé de couleur.">
+      <div><h3>La flamme bleuit</h3><p>C’est le grisou. Il reste au plafond. Baissez-vous, passez dessous, et ne traînez pas.</p></div>
+    </article>
+    <article class="droite">
+      <img src="accueil/img/lui.jpg" width="1440" height="810" loading="lazy" alt="Un homme en manteau, la peau grise et craquelée, se tient dans la lumière de la lampe.">
+      <div><h3>Il vous écoute</h3><p>Éteignez la lampe, cachez-vous dans une niche, retenez votre souffle. Jetez une pierre pour l’éloigner. Il apprend vite.</p></div>
+    </article>
+    <article class="gauche">
+      <img src="accueil/img/flamme.jpg" width="1300" height="900" loading="lazy" alt="Un mineur moustachu regarde droit devant lui, une lampe allumée près du visage.">
+      <div><h3>Un vivant, ça respire</h3><p>Approchez la lampe d’une bouche : la flamme bouge. Si elle reste droite, vous savez à qui vous parlez. Il faudra le dire aux autres, et ne pas vous tromper.</p></div>
+    </article>
+  </section>
+
+  <section id="vrai" aria-labelledby="t-vrai">
+    <figure>
+      <img src="preuves/foule.jpg" loading="lazy" alt="Carte postale ancienne : une foule attend devant les bâtiments d’un puits de mine.">
+      <figcaption>La foule devant le puits n° 10, carte postale de mars 1906. <a href="https://commons.wikimedia.org/wiki/File:Catastrophe_de_Courri%C3%A8res_-_La_foule_devant_le_puits_n%C2%B0_10.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, domaine public.</figcaption>
+    </figure>
+    <div class="texte">
+      <h2 id="t-vrai">La catastrophe a eu lieu</h2>
+      <p>Le 10 mars 1906, une explosion ravage les mines de Courrières, dans le Pas-de-Calais. 1 664 mineurs sont au fond. Le bilan officiel est de 1 099 morts.</p>
+      <p>Au bout de trois jours, on cesse de chercher des vivants. Le 30 mars, treize hommes ressortent seuls, après vingt jours dans le noir. Le 4 avril, on en retrouve un quatorzième.</p>
+      <h3>Ce que le jeu invente</h3>
+      <p>Les personnages, leurs noms, leurs paroles, et celui qui marche sans lampe. Aucun ne représente un vrai mineur.</p>
+      <p><a href="https://fr.wikipedia.org/wiki/Catastrophe_de_Courri%C3%A8res" target="_blank" rel="noopener">Lire toute l’histoire sur Wikipédia</a></p>
+    </div>
+  </section>
+
+  <section id="descendre" aria-labelledby="t-descendre">
+    <img src="accueil/img/jour.jpg" width="1600" height="900" loading="lazy" alt="Au pied d’un puits, deux mineurs lèvent la tête vers la lumière du jour.">
+    <div>
+      <h2 id="t-descendre">Remontez avec le bon compte</h2>
+      <p>Six chapitres et cinq fins. Celle que vous verrez dépend de vos choix, et de l’homme que vous désignerez.</p>
+      <p class="actions"><a class="jouer" href="jouer.html">Jouer maintenant</a></p>
+      <dl>
+        <div><dt>Durée</dt><dd>Environ 45 minutes, partie enregistrée toute seule</dd></div>
+        <div><dt>Commandes</dt><dd>Clavier et souris, manette ou écran tactile</dd></div>
+        <div><dt>Son</dt><dd>Casque conseillé, personnages doublés et sous-titrés</dd></div>
+        <div><dt>À prévoir</dt><dd>Obscurité, sursauts et poursuites, à adoucir dans les réglages</dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
 
-<section id="pause" hidden>
-  <div class="bloc">
-    <h2>Pause</h2>
-    <p id="rappel"></p>
-    <nav>
-      <button id="continuer" type="button">Continuer</button>
-      <button id="regler" type="button">Réglages</button>
-      <button id="quitter" type="button">Revenir à l’écran titre</button>
-    </nav>
-    <dl id="commandes"></dl>
-  </div>
-</section>
+<footer class="pied">
+  <p>Dans la même série : <a href="../sept-chasseurs/">Les Sept Chasseurs</a> et <a href="../neuf-de-kisilova/">Les Neuf de Kisilova</a>.</p>
+  <p>Images tirées du jeu, sauf la carte postale. Voix artificielles produites avec Piper (modèles UPMC Pierre et Gilles), partagées sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+</footer>
 
-<section id="reglages" hidden aria-labelledby="t-reglages">
-  <h2 id="t-reglages">Réglages</h2>
-  <div id="onglets" role="tablist" aria-label="Groupes de réglages"></div>
-  <div id="panneaux"></div>
-  <footer>
-    <button id="fermer-reglages" type="button">Retour</button>
-    <button id="defaut" type="button">Remettre cet onglet comme au début</button>
-    <p id="aide-menu"></p>
-  </footer>
-</section>
-
-<section id="fin" hidden>
-  <div class="large">
-    <h2 id="fin-num"></h2>
-    <p id="fin-morts"></p>
-    <p id="fin-indice"></p>
-    <div class="deux">
-      <div>
-        <h3>Ce qui est vrai</h3>
-        <p>Le samedi 10 mars 1906, vers six heures et demie, une explosion a ravagé les mines de Courrières, dans le Pas-de-Calais. 1 664 mineurs et galibots étaient au fond. Le bilan officiel est de 1 099 morts.</p>
-        <p>Un feu couvait dans une veine depuis plusieurs jours. Un délégué des mineurs avait demandé que personne ne descende.</p>
-        <p>Les recherches de survivants ont cessé après trois jours, et une partie de la mine a été fermée.</p>
-        <p>Vingt jours après l’explosion, treize hommes sont ressortis par leurs propres moyens. Ils avaient marché dans le noir. Un quatorzième a été retrouvé le 4 avril, vingt-quatre jours après.</p>
-      </div>
-      <div>
-        <h3>Ce qui est inventé</h3>
-        <p>Tous les personnages, leurs noms, leurs paroles et leurs numéros de jeton. Le plan de la mine. Le refuge, les coups sur le tuyau, le compte, et celui qui marche sans lampe.</p>
-        <p>Les vrais rescapés se sont sauvés seuls, par leur courage. Aucun personnage du jeu ne les représente.</p>
-        <h3>Ce que les mineurs savaient vraiment</h3>
-        <p>Le grisou, plus léger que l’air, reste au plafond. Sa présence allonge et bleuit la flamme d’une lampe de sûreté. Chaque homme avait son numéro de jeton et sa lampe. Des chevaux vivaient au fond.</p>
-      </div>
-    </div>
-    <button id="fin-preuves" type="button">Voir les preuves et les sources</button>
-    <button id="rejouer" type="button">Revenir à l’écran titre</button>
-  </div>
-</section>
-
-<section id="preuves" hidden aria-labelledby="t-preuves">
-  <header><h2 id="t-preuves">Les preuves</h2><button id="fermer-preuves" type="button">Retour</button></header>
-  <div class="large">
-    <div class="deux bilan">
-      <p><strong>Établi.</strong> L’explosion du 10 mars 1906, ses 1 099 morts, l’arrêt des recherches après trois jours, les treize rescapés du 30 mars et le quatorzième du 4 avril.</p>
-      <p><strong>Discuté.</strong> L’origine exacte de l’explosion. Le coup de poussière de charbon est aujourd’hui la cause la plus souvent retenue. Aucune source ne parle d’une présence surnaturelle : cette partie est inventée.</p>
-    </div>
-    <article class="image">
-      <figure><img src="preuves/foule.jpg" alt="Carte postale : la foule devant le puits numéro 10" loading="lazy"></figure>
-      <div>
-        <h3>La foule devant le puits n° 10</h3>
-        <p>Carte postale de mars 1906. Les familles attendent des nouvelles. Domaine public.</p>
-        <a href="https://commons.wikimedia.org/wiki/File:Catastrophe_de_Courri%C3%A8res_-_La_foule_devant_le_puits_n%C2%B0_10.jpg" target="_blank" rel="noopener">Voir l’image en entier (commons.wikimedia.org)</a>
-      </div>
-    </article>
-    <article class="image">
-      <figure><img src="preuves/treize.jpg" alt="Photographie des treize premiers rescapés, après vingt jours dans la mine" loading="lazy"></figure>
-      <div>
-        <h3>Les treize rescapés</h3>
-        <p>« Les 13 premiers héros “escapés” de la Catastrophe de Courrières après 20 jours dans la Mine. » Carte postale de 1906. Le mot « rescapé » n’est pas encore fixé. L’homme en blouse claire est leur médecin. Ces hommes ont existé : le jeu ne reprend ni leurs noms ni leurs visages. Domaine public.</p>
-        <a href="https://commons.wikimedia.org/wiki/File:Catastrophe_de_Courri%C3%A8res_-_Les_13_premiers_h%C3%A9ros_rescap%C3%A9s_apr%C3%A8s_20_jours_dans_la_mine.jpg" target="_blank" rel="noopener">Voir l’image en entier (commons.wikimedia.org)</a>
-      </div>
-    </article>
-    <article class="image etroite">
-      <figure><img src="preuves/une.jpg" alt="Une du supplément illustré du Petit Journal consacrée à la catastrophe de Courrières" loading="lazy"></figure>
-      <div>
-        <h3>Le Petit Journal, 25 mars 1906</h3>
-        <p>La une du supplément illustré, quinze jours après l’explosion. Domaine public.</p>
-        <a href="https://commons.wikimedia.org/wiki/File:Courri%C3%A8res_1906_LeJ.jpg" target="_blank" rel="noopener">Voir la une en entier (commons.wikimedia.org)</a>
-      </div>
-    </article>
-    <article>
-      <h3>Pour lire toute l’histoire</h3>
-      <p>Les chiffres du jeu viennent de la page de Wikipédia en français, qui cite ses propres sources. La page en anglais raconte la survie des treize hommes. Les images d’époque sont rassemblées sur Wikimedia Commons.</p>
-      <a href="https://fr.wikipedia.org/wiki/Catastrophe_de_Courri%C3%A8res" target="_blank" rel="noopener">Catastrophe de Courrières (fr.wikipedia.org)</a>
-      <a href="https://en.wikipedia.org/wiki/Courri%C3%A8res_mine_disaster" target="_blank" rel="noopener">La même, en anglais (en.wikipedia.org)</a>
-      <a href="https://commons.wikimedia.org/wiki/Category:Courri%C3%A8res_mine_disaster" target="_blank" rel="noopener">Toutes les images (commons.wikimedia.org)</a>
-    </article>
-    <article>
-      <h3>Les voix du jeu</h3>
-      <p>Les voix sont artificielles. Elles sont produites par le logiciel libre Piper, avec deux modèles français : UPMC (voix de Pierre), sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, et Gilles (lectures de Gilles G. Le Blanc pour LibriVox), dans le domaine public (CC0). Hauteur, débit et timbre ont été modifiés. Les voix du jeu sont partagées sous la même licence CC BY-SA 4.0.</p>
-      <a href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noopener">Piper (github.com)</a>
-      <a href="https://github.com/marytts/upmc-pierre-data" target="_blank" rel="noopener">Voix UPMC Pierre (github.com)</a>
-    </article>
-  </div>
-</section>
-
-<p id="avis" role="status"></p>
-
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="js/textes.js"></script>
-<script src="js/son.js"></script>
-<script src="js/monde.js"></script>
-<script src="js/gens.js"></script>
-<script src="js/manette.js"></script>
-<script src="js/reglages.js"></script>
-<script src="js/jeu.js"></script>
-<script src="js/mort.js"></script>
-<script src="js/histoire.js"></script>
-<script>JEU.demarrer();</script>
+<script src="accueil/accueil.js"></script>
 </body>
 </html>
